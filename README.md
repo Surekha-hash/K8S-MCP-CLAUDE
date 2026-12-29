@@ -32,9 +32,9 @@ Claude Desktop (laptop) -> Kubernetes MCP server -> EKS API + RBAC -> cluster
 ## Screenshots
 
 Add images from the screenshots folder here.
-![](screenshots/1.png)
-![](screenshots/2.png)
-![](screenshots/3.png)
+![1](1.png)
+![2](2.png)
+![3](3.png)
 
 ## Cleanup
 
