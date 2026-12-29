@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Secrets and keys
+*.pem
+*.key
+claude-kubeconfig.yaml
+*kubeconfig*
+config.toml
+.env
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

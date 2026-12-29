@@ -1,0 +1,33 @@
+aws eks update-cluster-config --name my-eks-cluster --region ap-south-2 \
+--access-config authenticationMode=API_AND_CONFIG_MAP
+
+
+aws eks describe-cluster --name my-eks-cluster --region ap-south-2 --query "cluster.accessConfig"
+
+
+aws eks describe-update --name my-eks-cluster --region ap-south-2 \
+--update-id 1150cd9d-304a-3272-b2e2-5464fc1f7691 --query "update.status"
+
+
+aws eks describe-cluster --name my-eks-cluster --region ap-south-2 --query "cluster.accessConfig"
+
+aws eks create-access-entry --cluster-name my-eks-cluster --region ap-south-2 \
+--principal-arn arn:aws:iam::401106839112:root
+
+
+aws eks associate-access-policy --cluster-name my-eks-cluster --region ap-south-2 \
+--principal-arn arn:aws:iam::401106839112:root \
+--policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy \
+--access-scope type=cluster
+
+aws eks create-access-entry --cluster-name my-eks-cluster --region ap-south-2 \
+--principal-arn arn:aws:iam::401106839112:role/myrole
+
+
+aws eks associate-access-policy --cluster-name my-eks-cluster --region ap-south-2 \
+--principal-arn arn:aws:iam::401106839112:role/myrole \
+--policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy \
+--access-scope type=cluster
+
+
+
